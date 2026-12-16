@@ -1,3 +1,7 @@
+# Artikel step by step buat video (16 Des 2026): tanpa bahasa -> ikut negara. Halamannya file asli di /id, /ms, /en
+/step-by-step-buat-video   /id/step-by-step-buat-video/  302!  Country=id
+/step-by-step-buat-video   /ms/step-by-step-buat-video/  302!  Country=my,bn
+/step-by-step-buat-video   /en/step-by-step-buat-video/  302!
 # Bahasa ikut negara untuk "/" (10 Nov 2026): Indonesia -> /id, Malaysia & Brunei -> /ms, Singapura & lainnya -> /en
 /      /id?geo=1  302!  Country=id
 /      /ms?geo=1  302!  Country=my,bn

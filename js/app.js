@@ -38,6 +38,7 @@ function setLang(lg){
   document.querySelectorAll('[data-lg]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lg === lg); });
   document.querySelectorAll('[data-t]').forEach(function(el){ el.innerHTML = t(el.dataset.t); });
   document.querySelectorAll('.pro-link').forEach(function(a){ a.href = PRO_LINK[lg]; });
+  if ($('lvStrip')) $('lvStrip').href = '/' + lg + '/step-by-step-buat-video/';
   $('mClose').setAttribute('aria-label', t('close'));
   document.title = t('brand') + ' — Demo';
   cmp();

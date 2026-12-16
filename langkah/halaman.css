@@ -1,0 +1,61 @@
+/* Halaman artikel (di luar komponen): bar, hero, tanya jawab, ajakan. */
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--v-bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.h-w{max-width:1180px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.h-bar{position:sticky;top:0;z-index:40;background:var(--v-bg);border-bottom:1px solid var(--v-line)}
+.h-bar .h-w{display:flex;align-items:center;gap:10px;height:64px}
+.h-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0;margin-right:auto}
+.h-logo img{width:38px;height:38px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--v-acc);flex:none}
+.h-logo b{display:block;font:700 17px/1.15 var(--v-d);letter-spacing:-.02em;white-space:nowrap}
+.h-logo small{display:block;margin-top:2px;font:500 12px/1.2 var(--v-f);color:var(--v-muted);white-space:nowrap}
+.h-bhs{display:flex;gap:2px;padding:3px;border-radius:99px;background:var(--v-soft2)}
+.h-bhs a{display:grid;place-items:center;min-width:38px;height:36px;border-radius:99px;text-decoration:none;color:var(--v-muted);font:700 13px/1 var(--v-f)}
+.h-bhs [aria-current]{background:var(--v-ink);color:var(--v-bg)}
+.v-akar .h-tema{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--v-soft2);font-size:17px;flex:none}
+.h-tema .g{display:none}:root[data-theme=dark] .h-tema .g{display:block}:root[data-theme=dark] .h-tema .t{display:none}
+.h-cta{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 16px;border-radius:99px;background:var(--v-btn);color:#fff;text-decoration:none;font:700 14px/1 var(--v-f);flex:none}
+@media (max-width:720px){.h-cta{display:none}}
+@media (max-width:420px){.h-logo small{display:none}.h-logo b{font-size:15px;white-space:normal}.h-bhs a{min-width:32px}}
+.h-hero{position:relative;overflow:hidden;padding-block:clamp(36px,5vw,72px) clamp(44px,6vw,80px)}
+.h-hero::before{content:"";position:absolute;inset:-30% -10% auto 45%;height:130%;background:radial-gradient(closest-side,color-mix(in srgb,var(--v-acc) 22%,transparent),transparent);z-index:-1}
+.h-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,64px);align-items:center}
+.h-eye{display:inline-flex;align-items:center;gap:9px;font:700 14.5px/1.2 var(--v-f);color:var(--v-accD)}
+.h-hero h1{margin-top:16px;font:700 clamp(40px,5.6vw,70px)/1.02 var(--v-d);letter-spacing:-.04em;text-wrap:balance}
+.h-lead{margin-top:18px!important;max-width:52ch;font:500 clamp(17px,1.6vw,19.5px)/1.6 var(--v-f);color:var(--v-body)}
+.h-nota{margin-top:14px!important;font:500 14.5px/1.4 var(--v-f);color:var(--v-muted)}
+.h-pang{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;max-width:470px;margin-inline:auto;width:100%}
+.h-hp{position:relative;width:clamp(150px,17vw,206px);aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#191512;box-shadow:0 0 0 7px #191512,0 40px 60px -30px rgba(58,29,14,.7)}
+.h-hp video{width:100%;height:100%;object-fit:cover;display:block}
+.h-alur{padding:16px 14px;border-radius:24px;background:var(--v-band);color:var(--v-bandT);box-shadow:var(--v-sh)}
+.h-alur li{position:relative;display:flex;gap:11px;align-items:center;padding:9px 0}
+.h-alur li>span:first-child{position:relative;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.1);color:var(--v-mango);font-size:18px;flex:none;animation:h-nyala 6s infinite;animation-delay:calc(var(--i)*1.5s)}
+.h-alur li:not(:last-child)::after{content:"";position:absolute;left:19px;top:49px;width:2px;height:18px;background:var(--v-acc);transform-origin:50% 0;animation:h-alir 6s infinite;animation-delay:calc(var(--i)*1.5s + .6s)}
+@keyframes h-nyala{0%,24%{background:#D9430F;color:#fff}30%,100%{background:rgba(255,255,255,.1);color:var(--v-mango)}}
+@keyframes h-alir{0%{transform:scaleY(0)}12%,24%{transform:none}30%,100%{transform:scaleY(0)}}
+.h-alur b{display:block;font:700 16px/1.2 var(--v-d)}
+.h-alur small{display:block;margin-top:2px;font:500 13.5px/1.35 var(--v-f);color:var(--v-bandM)}
+@media (max-width:900px){.h-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.h-pang{gap:16px}.h-hp{width:132px;border-radius:22px;box-shadow:0 0 0 5px #191512}.h-alur{padding:8px 10px}.h-alur li>span:first-child{width:34px;height:34px}.h-alur li:not(:last-child)::after{left:16px;top:44px}}
+.h-kep{max-width:760px;margin:clamp(48px,6vw,84px) 0 28px;scroll-margin-top:72px}
+.h-kep h2,.h-faq h2,.h-aj h2{margin-top:12px;font:700 clamp(32px,4.4vw,54px)/1.06 var(--v-d);letter-spacing:-.035em;text-wrap:balance}
+.h-kep p{margin-top:14px;font:500 18px/1.6 var(--v-f);color:var(--v-muted)}
+.h-faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);padding-block:clamp(56px,7vw,96px)}
+.h-faq details{border-bottom:1px solid var(--v-line)}
+.h-faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px;padding:12px 0;cursor:pointer;list-style:none;font:700 18px/1.35 var(--v-d)}
+.h-faq summary::-webkit-details-marker{display:none}
+.h-faq summary .v-ik{transition:transform .3s;color:var(--v-accD)}
+.h-faq [open] summary .v-ik{transform:rotate(180deg)}
+.h-faq details p{padding:0 0 18px;max-width:62ch;color:var(--v-body);font:500 16.5px/1.6 var(--v-f)}
+@media (max-width:820px){.h-faq{grid-template-columns:minmax(0,1fr)}}
+.h-aj{display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,4.4vw,56px);border-radius:32px;background:var(--v-band);color:var(--v-bandT);margin-bottom:clamp(48px,6vw,80px)}
+.h-aj .h-eye{color:var(--v-mango)}
+.h-aj p{margin-top:14px;color:var(--v-bandM);max-width:54ch}
+.h-aj .v-baris{align-items:center}
+.h-aj .h-l{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px;color:var(--v-bandT);font:600 15px/1.3 var(--v-f);text-underline-offset:4px}
+.h-tiga{display:flex;gap:12px}
+.h-tiga img{width:104px;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:16px}
+.h-tiga img:nth-child(2){margin-top:-20px;margin-bottom:20px}
+@media (max-width:900px){.h-aj{grid-template-columns:minmax(0,1fr)}.h-tiga{padding-top:20px}}
+.h-kaki{padding-block:20px 100px;border-top:1px solid var(--v-line);font:500 14px/1.5 var(--v-f);color:var(--v-muted)}
+/* tombol kontak: pindah ke kanan bawah supaya tidak menutupi langkah */
+.kon{left:auto!important;right:16px}.kon .kon-panel{left:auto!important;right:0}.kon .kon-btn{padding:0 6px!important}.kon .kon-btn .kon-label{display:none}

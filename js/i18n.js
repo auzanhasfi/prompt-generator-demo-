@@ -416,3 +416,8 @@ Object.assign(UI.en, { tlEyebrow: 'Best sellers in Pro', tlH: 'Our best sellers 
   tl_jawiku_g: 'Learning app', tl_jawiku_n: 'JawiKu', tl_jawiku_d: '37 Jawi letters, a dictionary, quizzes and writing practice.',
   tl_biolab_g: '3D app', tl_biolab_n: 'BioLab 3D', tl_biolab_d: 'Cells, DNA, helicase and neurons in interactive 3D.',
   tlBtn: 'Get Pro', tlK: 'Includes 100+ more prompts and the Prompt Generator.' });
+
+/* Strip artikel step by step buat video (16 Des 2026) */
+Object.assign(UI.id, { lvH: 'Tutorial: buat video dengan AI, step by step', lvP: 'Dari cerita, jadi suara dengan Gemini Flash TTS, sampai jadi video. Ada animasinya di setiap langkah.', lvB: 'Buka tutorial' });
+Object.assign(UI.ms, { lvH: 'Tutorial: buat video dengan AI, langkah demi langkah', lvP: 'Daripada cerita, jadi suara dengan Gemini Flash TTS, sampai siap jadi video. Ada animasi pada setiap langkah.', lvB: 'Buka tutorial' });
+Object.assign(UI.en, { lvH: 'Tutorial: make a video with AI, step by step', lvP: 'From a story, to a voice with Gemini Flash TTS, to a finished video. Every step is animated.', lvB: 'Open tutorial' });
