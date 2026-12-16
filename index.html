@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="css/testimoni.css">
 <link rel="stylesheet" href="css/kit.css">
 <link rel="stylesheet" href="css/terlaris.css">
-<link rel="stylesheet" href="css/langkah-strip.css">
+<link rel="stylesheet" href="css/artikel.css">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -30,6 +30,7 @@
   <div class="wrap top-in">
     <a class="brand" href="#"><span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6h12M6 12h12M6 18h7"/></svg></span><b data-t="brand"></b><span class="demo-badge">DEMO</span></a>
     <div class="top-r">
+      <a class="top-art" href="/id/artikel/" data-art="artikel" data-ev="menu_artikel"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg><span data-t="artM"></span></a>
       <div class="lang" role="group" aria-label="Bahasa / Language">
         <button data-lg="id">ID</button><button data-lg="ms">MS</button><button data-lg="en">EN</button>
       </div>
@@ -108,12 +109,16 @@
   </section>
 
 
-  <!-- tautan ke artikel step by step buat video (langkah/, _build/jana-langkah.mjs) -->
-  <div class="wrap"><a class="lv-strip" id="lvStrip" href="/id/step-by-step-buat-video/" data-ev="buka_langkah_video">
-    <img src="langkah/media/reaksi-kartun.jpg" alt="" width="54" height="96" loading="lazy">
-    <span><b data-t="lvH"></b><small data-t="lvP"></small></span>
-    <span class="btn pro sm" data-t="lvB"></span>
-  </a></div>
+  <!-- artikel step by step (bangun/, langkah/; _build/jana-bangun.mjs, _build/jana-langkah.mjs) -->
+  <section class="wrap art" id="artikel">
+    <div class="art-k"><div><h2 data-t="artH"></h2><p data-t="artP"></p></div><a class="btn line" href="/id/artikel/" data-art="artikel" data-ev="semua_artikel"><span data-t="artS"></span></a></div>
+    <div class="art-g">
+      <a href="/id/step-by-step-buat-game/" data-art="step-by-step-buat-game" data-ev="artikel_game"><img src="bangun/og/k-game-id.jpg" alt="" width="640" height="400" loading="lazy"><b data-t="artG"></b><small data-t="artGk"></small></a>
+      <a href="/id/step-by-step-buat-app/" data-art="step-by-step-buat-app" data-ev="artikel_app"><img src="bangun/og/k-app-id.jpg" alt="" width="640" height="400" loading="lazy"><b data-t="artA"></b><small data-t="artAk"></small></a>
+      <a href="/id/step-by-step-buat-landing-page/" data-art="step-by-step-buat-landing-page" data-ev="artikel_lp"><img src="bangun/og/k-lp-id.jpg" alt="" width="640" height="400" loading="lazy"><b data-t="artL"></b><small data-t="artLk"></small></a>
+      <a href="/id/step-by-step-buat-video/" data-art="step-by-step-buat-video" data-ev="artikel_video"><img src="bangun/og/k-video-id.jpg" alt="" width="640" height="400" loading="lazy"><b data-t="artV"></b><small data-t="artVk"></small></a>
+    </div>
+  </section>
 
   <section class="wrap" id="galeri">
     <div class="bar">

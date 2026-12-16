@@ -1,0 +1,18 @@
+/* Beranda: tautan "Artikel" di atas + empat kartu artikel */
+.top-art{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:inherit;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+.top-art:hover{border-color:currentColor}
+@media (max-width:760px){.top-art{padding:0 11px}.top .brand b{display:none}}
+@media (max-width:470px){.top-r .pro span{display:none}.top-r .pro{padding-inline:12px}.top-r{gap:7px}}
+@media (max-width:400px){.top .demo-badge{display:none}.top-art{font-size:14px}}
+.art{margin-top:8px;margin-bottom:44px;scroll-margin-top:80px}
+.art-k{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px}
+.art-k h2{margin:0;font-size:clamp(26px,3.4vw,38px);line-height:1.12;letter-spacing:-.025em}
+.art-k p{margin:8px 0 0;font-size:17px;line-height:1.5;opacity:.78}
+.art-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:20px}
+@media (max-width:980px){.art-g{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.art-g{gap:14px 12px}}
+.art-g a{color:inherit;text-decoration:none;min-width:0}
+.art-g img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:18px;border:1.5px solid var(--line);transition:transform .25s}
+.art-g a:hover img{transform:translateY(-3px)}
+.art-g b{display:block;margin-top:12px;font-size:19px;line-height:1.2}
+.art-g small{display:block;margin-top:5px;font-size:15px;line-height:1.45;opacity:.78}

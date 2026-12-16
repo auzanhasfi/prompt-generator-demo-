@@ -41,7 +41,7 @@ ${['id', 'ms', 'en'].map(x => `<link rel="alternate" hreflang="${x}" href="${DOM
 </div></header>
 <main>
 <section class="h-hero"><div class="h-w h-grid">
-<div><span class="h-eye">${ic('footprints')}${e(W.eyebrow)}</span><h1>${W.h1}</h1><p class="h-lead">${e(W.lead)}</p>
+<div><a class="h-eye" style="text-decoration:none;min-height:44px" href="/${lg}/artikel/">${ic('footprints')}${e({ id: 'Lihat semua artikel', ms: 'Lihat semua artikel', en: 'See all guides' }[lg])}</a><h1>${W.h1}</h1><p class="h-lead">${e(W.lead)}</p>
 <div class="v-baris"><a class="v-btn v-btn-a" href="#langkah-1">${e(W.mulai)}${ic('arrow-down')}</a><a class="v-btn v-btn-b" href="${lebih}" target="_blank" rel="noopener" data-ev="langkah_pro_hero">${e(W.gayaL)}</a></div><p class="h-nota">${e(W.nota)}</p></div>
 <div class="h-pang"><div class="h-hp"><video autoplay muted loop playsinline poster="${M}film-3d-toon.jpg" src="${M}film-3d-toon.mp4" aria-hidden="true"></video></div>
 <ol class="h-alur">${W.alur.map((a, i) => `<li style="--i:${i}"><span>${ic(a[0])}</span><span><b>${e(a[1])}</b><small>${e(a[2])}</small></span></li>`).join('')}</ol></div>

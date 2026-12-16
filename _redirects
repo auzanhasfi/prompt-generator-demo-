@@ -2,6 +2,19 @@
 /step-by-step-buat-video   /id/step-by-step-buat-video/  302!  Country=id
 /step-by-step-buat-video   /ms/step-by-step-buat-video/  302!  Country=my,bn
 /step-by-step-buat-video   /en/step-by-step-buat-video/  302!
+# Artikel step by step game, app, landing page + daftar artikel (_build/jana-bangun.mjs)
+/step-by-step-buat-game   /id/step-by-step-buat-game/  302!  Country=id
+/step-by-step-buat-game   /ms/step-by-step-buat-game/  302!  Country=my,bn
+/step-by-step-buat-game   /en/step-by-step-buat-game/  302!
+/step-by-step-buat-app   /id/step-by-step-buat-app/  302!  Country=id
+/step-by-step-buat-app   /ms/step-by-step-buat-app/  302!  Country=my,bn
+/step-by-step-buat-app   /en/step-by-step-buat-app/  302!
+/step-by-step-buat-landing-page   /id/step-by-step-buat-landing-page/  302!  Country=id
+/step-by-step-buat-landing-page   /ms/step-by-step-buat-landing-page/  302!  Country=my,bn
+/step-by-step-buat-landing-page   /en/step-by-step-buat-landing-page/  302!
+/artikel   /id/artikel/  302!  Country=id
+/artikel   /ms/artikel/  302!  Country=my,bn
+/artikel   /en/artikel/  302!
 # Bahasa ikut negara untuk "/" (10 Nov 2026): Indonesia -> /id, Malaysia & Brunei -> /ms, Singapura & lainnya -> /en
 /      /id?geo=1  302!  Country=id
 /      /ms?geo=1  302!  Country=my,bn

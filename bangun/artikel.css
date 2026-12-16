@@ -1,0 +1,31 @@
+/* Artikel game/app/landing page + daftar artikel (dasar: langkah/halaman.css) */
+.a-balik{min-height:44px;text-decoration:none}.a-balik:hover{text-decoration:underline;text-underline-offset:4px}
+.a-hero{display:grid;gap:22px;align-items:center;justify-items:center}
+.a-hero-app,.a-hero-lp{grid-template-columns:auto minmax(0,1fr);gap:26px;max-width:500px;margin-inline:auto}
+.a-hero .h-alur{width:100%}
+.a-hero-game .h-alur{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.a-hero-game .h-alur li::after{display:none}
+.a-hero .m-game{font-size:clamp(10.6px,1.25vw,16.5px);box-shadow:var(--v-sh)}
+.a-hero .m-hp{font-size:clamp(10px,1.05vw,13px)}
+@media (max-width:900px){.a-hero .m-game{font-size:min(3.05vw,16px)}.a-hero-app,.a-hero-lp{justify-self:start;margin:0}}
+@media (max-width:420px){.a-hero-app,.a-hero-lp{gap:18px}.a-hero .m-hp{font-size:8.6px}.a-hero-game .h-alur small{font-size:12.5px}}
+.a-hal{padding-top:clamp(36px,5vw,72px)}
+.a-hal h1{font:700 clamp(40px,5.6vw,68px)/1.04 var(--v-d);letter-spacing:-.04em;text-wrap:balance}
+.a-dft{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:clamp(28px,4vw,48px)}
+.a-3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}
+@media (max-width:820px){.a-3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.a-dft{grid-template-columns:minmax(0,1fr)}}
+.a-k{display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:var(--v-surf);box-shadow:inset 0 0 0 1.5px var(--v-line);color:inherit;text-decoration:none;transition:transform .25s}
+.a-k:hover{transform:translateY(-4px)}
+.a-gb{position:relative;display:flex;justify-content:center;gap:12px;height:230px;overflow:hidden;background:var(--v-soft2)}
+.a-game .m-game{font-size:13.6px;margin-top:26px;border-radius:1em 1em 0 0}
+.a-app .m-hp,.a-lp .m-hp{font-size:12.4px;margin-top:26px}
+.a-video img{width:104px;height:185px;object-fit:cover;border-radius:15px;margin-top:22px}
+.a-video img:nth-child(2){margin-top:34px}
+.a-3 .a-game .m-game{font-size:10.6px}.a-3 .a-video img{width:88px;height:156px}.a-3 .a-gb{height:200px}
+.a-t{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
+.a-t b{font:700 clamp(24px,2.4vw,30px)/1.1 var(--v-d);letter-spacing:-.02em}
+.a-t small{margin:8px 0 16px;font:500 16px/1.5 var(--v-f);color:var(--v-muted)}
+.a-t em{display:flex;align-items:center;gap:7px;margin-top:auto;font:700 15.5px/1.2 var(--v-f);color:var(--v-accD)}
+.a-lain h2{font:700 clamp(28px,3.4vw,40px)/1.1 var(--v-d);letter-spacing:-.03em}
+.a-aj{grid-template-columns:minmax(0,1fr);margin-top:clamp(48px,6vw,80px)}

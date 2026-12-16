@@ -1,7 +1,0 @@
-/* Strip di beranda menuju artikel step by step buat video */
-.lv-strip{display:flex;align-items:center;gap:16px;margin:8px 0 36px;padding:12px 18px 12px 12px;border-radius:20px;background:var(--card);border:1.5px solid var(--line);color:inherit;text-decoration:none}
-.lv-strip img{width:54px;height:72px;object-fit:cover;border-radius:12px;flex:none}
-.lv-strip>span:nth-child(2){flex:1;min-width:0}
-.lv-strip b{display:block;font-size:18px;line-height:1.25}
-.lv-strip small{display:block;margin-top:4px;font-size:14.5px;line-height:1.45;opacity:.78}
-@media (max-width:620px){.lv-strip{flex-wrap:wrap}.lv-strip>span:nth-child(2){flex:1 1 60%}.lv-strip .btn{width:100%;justify-content:center}}
