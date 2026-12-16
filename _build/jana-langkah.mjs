@@ -8,7 +8,7 @@ const V = crypto.createHash('md5').update(['isi.js', 'langkah.js', 'langkah.css'
 const LOC = { id: 'id', ms: 'ms', en: 'en' }, M = '/langkah/media/';
 for (const lg of ['id', 'ms', 'en']) {
   const T = LANGKAH_ISI[lg], W = T.web, url = `${DOM}/${lg}/${SLUG}/`, lebih = `https://lpvideo.edugamelabs.com/${lg}/`;
-  const ctx = { mode: 'web', aset: '/langkah/', logo: '/img/ai/', lebih, gaya: ['tipografi-kinetik', 'promo-tutorial'].map(id => ({ id, poster: `/img/video/${id}.jpg` })) };
+  const ctx = { mode: 'web', aset: '/langkah/', logo: '/img/ai/', lebih, cerita: `https://generator.edugamelabs.com/prompt-video/?lang=${lg}#cerita`, gaya: ['tipografi-kinetik', 'promo-tutorial'].map(id => ({ id, poster: `/img/video/${id}.jpg` })) };
   const polos = s => s.replace(/`/g, '');
   const ld = { '@context': 'https://schema.org', '@type': 'HowTo', name: W.title, description: W.desc, inLanguage: lg, image: DOM + M + 'reaksi-kartun.jpg',
     step: T.langkahH.map((h, i) => { const s = T.langkahS[i]; return { '@type': 'HowToStep', position: i + 1, name: h, url: `${url}#langkah-${i + 1}`, text: (Array.isArray(s) ? s : s.web || s.gemini).map(x => polos(x[1])).join(' ') }; }) };

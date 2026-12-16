@@ -276,3 +276,19 @@
 .v-ad2 .v-pil.on{transform:translate(-50%,0)}
 .v-a4 .v-gel i{max-width:none}
 @media (max-width:420px){.v-a2{gap:6px;padding:8px 10px}.v-a2 .v-bub{max-width:97%;padding:7px 11px;font-size:12px}}
+/* langkah 2: Storytelling */
+.v-stb{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px}
+.v-stb p{flex:1 1 220px;font:500 15px/1.5 var(--v-f);color:var(--v-muted)}
+.v-lain{margin-top:14px;border-top:1.5px solid var(--v-line)}
+.v-lain summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;cursor:pointer;list-style:none;font:700 15px/1.3 var(--v-f);color:var(--v-muted)}
+.v-lain summary::-webkit-details-marker{display:none}
+.v-lain[open] summary .v-ik{transform:rotate(180deg)}
+.v-a2.v-a3{display:grid;justify-content:stretch}
+.v-a2 .v-run{margin-top:0}
+.v-hk,.v-br{margin:0;font:600 13px/1.35 var(--v-f);color:#191512;clip-path:inset(0 100% 0 0);transition:clip-path .45s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background .2s}
+.v-hk{padding:9px 11px;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 1px var(--s)}
+.v-hk.ada,.v-br.on{clip-path:inset(0)}
+.v-hk.on{background:#FDEADB;box-shadow:inset 0 0 0 2px #F05323}
+.v-br{font-size:14.5px;line-height:1.5}
+.v-a2 .v-a3k{gap:10px}.v-a2 .v-a3k .v-mini{margin-top:auto}
+@media (max-width:420px){.v-hk{font-size:12px;padding:7px 8px}.v-br{font-size:13px}}

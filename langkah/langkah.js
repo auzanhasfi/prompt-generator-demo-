@@ -32,9 +32,10 @@
       if (ctx.mode === 'app') return '<div class="v-form"><label class="v-f"><span>' + e(T.gayaL) + '</span><select data-v-gaya></select></label><div class="v-gaya-lihat" data-v-gayalihat></div><button type="button" class="v-btn v-btn-b" data-nav="galeri">' + ic('play') + e(T.gayaBuka) + '</button></div>';
       return '<div class="v-gaya" role="radiogroup" aria-label="' + e(T.gayaL) + '">' + ctx.gaya.map(function (g) { return '<button type="button" role="radio" aria-checked="false" class="v-gk" data-v-gk="' + g.id + '"><img src="' + g.poster + '" alt="" width="540" height="960" loading="lazy"><span><em>' + e(T.gayaGratis) + '</em><b>' + e(T.gayaN[g.id][0]) + '</b><small>' + e(T.gayaN[g.id][1]) + '</small></span><i class="v-cek">' + ic('check') + '</i></button>'; }).join('') + '</div><a class="v-btn v-btn-b" href="' + ctx.lebih + '" target="_blank" rel="noopener" data-ev="langkah_lihat_gaya">' + e(T.gayaLebih) + ic('arrow-up-right') + '</a>';
     }
-    if (i === 1) return '<div class="v-form"><label class="v-f v-lebar"><span>' + e(T.fTopik) + '</span><input type="text" data-v-in="topik" maxlength="200" placeholder="' + e(T.fTopikPh) + '"></label><label class="v-f"><span>' + e(T.fPenonton) + '</span><input type="text" data-v-in="penonton" maxlength="120" placeholder="' + e(T.fPenontonPh) + '"></label><label class="v-f"><span>' + e(T.fDurasi) + '</span><select data-v-in="durasi">' + [30, 45, 60, 90].map(function (d) { return '<option value="' + d + '"' + (d === 60 ? ' selected' : '') + '>' + d + ' ' + e(T.detik) + '</option>'; }).join('') + '</select></label></div>' +
-      kotakSalin(T, 'v-p1', T.ceritaL, T.cerita({ topik: T.contohTopik, penonton: T.contohPenonton, durasi: 60, kata: 140 }), 'pencil-line') + tombolAi(T) +
-      '<label class="v-f v-nas"><span>' + e(T.naskahL) + '</span><textarea data-v-in="naskah" rows="5" placeholder="' + e(T.naskahPh) + '"></textarea><small data-v-naskahinfo></small></label>';
+    if (i === 1) return '<div class="v-stb">' + (ctx.mode === 'app' ? '<button type="button" class="v-btn v-btn-a" data-nav="cerita">' + ic('pencil-line') + e(T.stB) + ic('arrow-right') + '</button>' : '<a class="v-btn v-btn-a" href="' + ctx.cerita + '" target="_blank" rel="noopener" data-ev="langkah_buka_storytelling">' + ic('pencil-line') + e(T.stB) + ic('arrow-up-right') + '</a>') + '<p>' + e(T.stN) + '</p></div>' +
+      '<label class="v-f v-nas"><span>' + e(T.naskahL) + '</span><textarea data-v-in="naskah" rows="6" placeholder="' + e(T.naskahPh) + '"></textarea><small data-v-naskahinfo></small></label>' +
+      '<details class="v-lain"><summary>' + e(T.manual) + ic('chevron-down') + '</summary><div class="v-form"><label class="v-f v-lebar"><span>' + e(T.fTopik) + '</span><input type="text" data-v-in="topik" maxlength="200" placeholder="' + e(T.fTopikPh) + '"></label><label class="v-f"><span>' + e(T.fPenonton) + '</span><input type="text" data-v-in="penonton" maxlength="120" placeholder="' + e(T.fPenontonPh) + '"></label><label class="v-f"><span>' + e(T.fDurasi) + '</span><select data-v-in="durasi">' + [30, 45, 60, 90].map(function (d) { return '<option value="' + d + '"' + (d === 60 ? ' selected' : '') + '>' + d + ' ' + e(T.detik) + '</option>'; }).join('') + '</select></label></div>' +
+      kotakSalin(T, 'v-p1', T.ceritaL, T.cerita({ topik: T.contohTopik, penonton: T.contohPenonton, durasi: 60, kata: 140 }), 'pencil-line') + tombolAi(T) + '</details>';
     if (i === 2) return '<div class="v-baris"><a class="v-btn v-btn-a" href="' + TTS + '" target="_blank" rel="noopener" data-ev="langkah_buka_tts">' + ic('audio-lines') + e(T.ttsB) + ic('arrow-up-right') + '</a><button type="button" class="v-btn v-btn-b" data-v-salinnaskah>' + ic('copy') + '<span>' + e(T.salinNaskah) + '</span></button></div>' +
       kotakSalin(T, 'v-gs', T.gayaSuaraL, T.gayaSuara, 'wand-sparkles') + '<div class="v-suara"><b>' + e(T.suaraL) + '</b><ul>' + T.suara.map(function (s) { return '<li>' + ic('mic') + '<span>' + s[0] + '</span><small>' + e(s[1]) + '</small></li>'; }).join('') + '</ul></div>';
     if (i === 4) return '<div class="v-pilih" role="radiogroup" aria-label="' + e(T.aiL) + '">' + ['gemini', 'claude', 'chatgpt'].map(function (a) { return '<button type="button" role="radio" aria-checked="' + (a === 'gemini') + '" data-v-ai="' + a + '"><img src="' + ctx.logo + a + '.svg" alt="" width="24" height="24"><b>' + T.ai[a][0] + '</b><small>' + e(T.ai[a][1]) + '</small></button>'; }).join('') + '</div>';
@@ -43,7 +44,7 @@
     return '';
   }
   function daftar(sub) { return sub.map(function (s, n) { return '<li><span class="v-no2">' + (n + 1) + '</span><span class="v-si">' + ic(s[0]) + '</span><span>' + md(s[1]) + '</span></li>'; }).join(''); }
-  function subLangkah(T, i, ctx, ai) { var s = T.langkahS[i]; return i === 0 ? s[ctx.mode] : i === 4 ? s[ai] : s; }
+  function subLangkah(T, i, ctx, ai) { var s = T.langkahS[i]; return i < 2 ? s[ctx.mode] : i === 4 ? s[ai] : s; }
   function layar(T, kelas) {
     return '<div class="v-layar ' + kelas + '"><div class="v-layar-a"><i class="v-hidup"></i><span data-v-lnama></span><span class="v-lb" data-v-lno></span><button type="button" data-v-jeda aria-label="' + e(T.jeda) + '">' + ic('pause') + '</button></div><div class="v-pentas" aria-hidden="true" data-v-pentas></div><p class="v-ilus">' + e(T.ilustrasi) + '</p></div>';
   }
@@ -58,7 +59,7 @@
       h += layar(T, 'v-kecil') + '<ol class="v-sub" data-v-sub>' + daftar(subLangkah(T, i, ctx, 'gemini')) + '</ol>';
       if (i === 4) h += '<div data-v-waktu hidden>' + kotakSalin(T, 'v-p2', T.waktuL, T.waktuP, 'clock') + '<label class="v-f v-nas"><span>' + e(T.waktuT) + '</span><textarea data-v-in="waktu" rows="4" placeholder="' + e(T.waktuPh) + '"></textarea></label></div><div data-v-bukaai></div>';
       else h += blok(T, i, ctx);
-      h += '<p class="v-awas">' + ic('lightbulb') + '<span><b>' + e(T.mentok) + '</b><span data-v-awas>' + e(aw) + '</span></span></p><button type="button" class="v-tanda" aria-pressed="false" data-v-tanda="' + i + '"><i>' + ic('check') + '</i><span>' + e(T.tandai) + '</span></button></section>';
+      h += '<p class="v-awas">' + ic('lightbulb') + '<span><b>' + e(T.mentok) + '</b><span data-v-awas>' + md(aw) + '</span></span></p><button type="button" class="v-tanda" aria-pressed="false" data-v-tanda="' + i + '"><i>' + ic('check') + '</i><span>' + e(T.tandai) + '</span></button></section>';
     }
     h += '<div class="v-tamat"><span data-v-progres>' + e(isi(T.progres, { a: 0, b: N })) + '</span><button type="button" data-v-ulang>' + ic('rotate-ccw') + e(T.ulang) + '</button></div></div><div class="v-lekat">' + layar(T, 'v-besar') + '</div></div>';
     return h;
@@ -73,8 +74,8 @@
     if (i === 0) { S = ['reaksi-kartun', 'film-3d-toon', 'hari-kerja-isometrik', 'peta-vintaj'];
       return { n: A.galeri, h: atas(A.galeri) + '<div class="v-a1">' + S.map(function (g, n) { return '<div class="v-kd k' + n + '"><video muted loop playsinline preload="none" poster="' + D + g + '.jpg" data-klip="' + D + g + '.mp4"></video><b>' + ic('check') + '</b></div>'; }).join('') + '</div><div class="v-pil p">' + ic('check') + A.dipilih + '</div>' + kur,
         g: [['k', '.k0'], ['a', '.k0', 'sorot'], ['w', '', 900], ['b', '.k0', 'sorot'], ['k', '.k3'], ['a', '.k3', 'sorot'], ['w', '', 900], ['b', '.k3', 'sorot'], ['k', '.k1'], ['a', '.k1', 'sorot'], ['w', '', 700], ['c', '.k1'], ['a', '.k1', 'on'], ['a', '.p', 'on'], ['w', '', 1800]] }; }
-    if (i === 1) return { n: 'AI chat', h: atas('AI chat') + '<div class="v-a2"><div class="v-bub u b0">' + A.kamu + '</div>' + A.baris.map(function (b, n) { return '<div class="v-bub m b' + (n + 1) + '">' + b + '</div>'; }).join('') + '<span class="v-mini s">' + ic('copy') + T.salin + '</span></div><div class="v-tulis"><span class="q" data-ph="' + e(A.tanya) + '"></span><b class="kirim">' + ic('send') + '</b></div>' + kur,
-      g: [['k', '.q'], ['c', '.q'], ['t', '.q', A.kamu], ['k', '.kirim'], ['c', '.kirim'], ['t', '.q', ''], ['a', '.b0', 'on'], ['w', '', 600], ['a', '.b1', 'on'], ['w', '', 700], ['a', '.b2', 'on'], ['w', '', 700], ['a', '.b3', 'on'], ['w', '', 500], ['a', '.s', 'on'], ['w', '', 420], ['k', '.s'], ['c', '.s'], ['a', '.s', 'ok'], ['w', '', 1800]] };
+    if (i === 1) return { n: 'Storytelling', h: atas('Prompt Video · Storytelling') + '<div class="v-a3 v-a2"><div class="v-a3n"><label>' + A.topik + '<b class="tp v-ph"></b></label><span class="v-run hk">' + ic('sparkles') + A.hookB + '</span>' + A.hooks.map(function (h, n) { return '<p class="v-hk h' + n + '">' + h + '</p>'; }).join('') + '</div><div class="v-a3k"><small>' + T.naskahL + '</small>' + A.baris.map(function (b, n) { return '<p class="v-br r' + n + '">' + b + '</p>'; }).join('') + '<span class="v-mini s">' + ic('copy') + T.salin + '</span></div></div>' + kur,
+      g: [['k', '.tp'], ['c', '.tp'], ['a', '.tp', 'on'], ['t', '.tp', A.topikIsi], ['k', '.hk'], ['c', '.hk'], ['a', '.hk', 'sibuk'], ['w', '', 800], ['b', '.hk', 'sibuk'], ['a', '.h0', 'ada'], ['w', '', 300], ['a', '.h1', 'ada'], ['w', '', 300], ['a', '.h2', 'ada'], ['w', '', 700], ['k', '.h1'], ['w', '', 350], ['k', '.h0'], ['c', '.h0'], ['a', '.h0', 'on'], ['w', '', 500], ['a', '.r0', 'on'], ['w', '', 650], ['a', '.r1', 'on'], ['w', '', 650], ['a', '.r2', 'on'], ['w', '', 600], ['a', '.s', 'on'], ['w', '', 420], ['k', '.s'], ['c', '.s'], ['a', '.s', 'ok'], ['w', '', 1800]] };
     if (i === 2) return { n: 'Google AI Studio', h: atas('Google AI Studio · Generate speech') + '<div class="v-a3"><div class="v-a3k"><small>' + A.teks + '</small><p class="nas"></p><div class="v-putar out">' + ic('play') + gel(26) + '</div></div><div class="v-a3n"><label>' + A.model + '<b class="m">Gemini 3.8 Flash TTS</b></label><label>' + A.mode + '<b class="md">Single-speaker audio</b></label><label>' + A.suara + '<b class="vo">Kore</b></label><label>' + A.gaya + '<b class="gy v-ph"></b></label><span class="v-run">' + ic('play') + A.run + '</span></div></div><div class="v-pil p">' + ic('audio-lines') + A.jadi + '</div>' + kur,
       g: [['k', '.m'], ['c', '.m'], ['a', '.m', 'on'], ['k', '.md'], ['c', '.md'], ['a', '.md', 'on'], ['k', '.nas'], ['c', '.nas'], ['t', '.nas', A.baris.join(' '), 4], ['k', '.vo'], ['c', '.vo'], ['t', '.vo', 'Achird'], ['a', '.vo', 'on'], ['k', '.gy'], ['c', '.gy'], ['t', '.gy', A.gayaIsi], ['a', '.gy', 'on'], ['k', '.v-run'], ['c', '.v-run'], ['a', '.v-run', 'sibuk'], ['w', '', 1300], ['b', '.v-run', 'sibuk'], ['a', '.out', 'on'], ['a', '.p', 'on'], ['w', '', 1900]] };
     var berkas = lgFile(T);
@@ -100,14 +101,15 @@
   function pasang(akar, ctx) {
     var T = ISI[ctx.bhs], $ = function (s, r) { return (r || akar).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || akar).querySelectorAll(s)); };
     var kurang = G.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var st = { topik: '', penonton: '', durasi: '60', naskah: '', waktu: '', ai: 'gemini', gaya: '', selesai: [] };
+    var st = { topik: '', penonton: '', durasi: '60', naskah: '', pembuka: '', waktu: '', ai: 'gemini', gaya: '', selesai: [] };
     try { var lama = JSON.parse(localStorage.getItem(KUNCI)); if (lama && typeof lama === 'object') for (var k in st) if (typeof lama[k] === typeof st[k] && Array.isArray(lama[k]) === Array.isArray(st[k])) st[k] = lama[k]; } catch (x) { }
     if (!T.ai[st.ai]) st.ai = 'gemini';
     function simpan() { try { localStorage.setItem(KUNCI, JSON.stringify(st)); } catch (x) { } }
     function gayaKini() { return ctx.gaya.filter(function (g) { return g.id === st.gaya; })[0] || ctx.gaya[0]; }
     function kataDari(d) { return Math.round(d * 2.3 / 10) * 10; }
 
-    function tulisP3() { var g = gayaKini(); return (g ? g.teks().trim() : '') + '\n\n' + new Array(41).join('=') + '\n\n' + T.penutup({ naskah: st.naskah.trim(), waktu: st.waktu.trim(), ai: st.ai }); }
+    function pembuka() { var p = st.pembuka.split('|'); return p[1] && st.naskah.trim().indexOf(p[0]) === 0 ? p[1] : ''; } // hanya bila naskah masih diawali hook itu
+    function tulisP3() { var g = gayaKini(); return (g ? g.teks().trim() : '') + '\n\n' + new Array(41).join('=') + '\n\n' + T.penutup({ naskah: st.naskah.trim(), waktu: st.waktu.trim(), pembuka: pembuka(), ai: st.ai }); }
     function segar() {
       $('#v-p1').textContent = T.cerita({ topik: st.topik.trim() || T.contohTopik, penonton: st.penonton.trim() || T.contohPenonton, durasi: st.durasi, kata: kataDari(+st.durasi) });
       var n = st.naskah.trim() ? st.naskah.trim().split(/\s+/).length : 0;
@@ -154,7 +156,7 @@
       else if (d.vKe) ke(+d.vKe);
       else if (d.vTanda) { var i = +d.vTanda, p = st.selesai.indexOf(i); if (p >= 0) st.selesai.splice(p, 1); else st.selesai.push(i); segarTanda(); if (p < 0 && i < N - 1) ke(i + 1); }
       else if ('vJeda' in d) { henti = !henti; $$('[data-v-jeda]').forEach(function (x) { x.innerHTML = ic(henti ? 'play' : 'pause'); x.setAttribute('aria-label', henti ? T.main : T.jeda); }); akar.classList.toggle('v-henti', henti); $$('video', akar).forEach(function (v) { if (henti) v.pause(); else if (v.src) v.play().catch(function () { }); }); }
-      else if ('vUlang' in d) { if (confirm(T.yakin)) { st.naskah = st.waktu = st.topik = st.penonton = ''; st.selesai = []; $$('[data-v-in]').forEach(function (x) { x.value = st[x.dataset.vIn]; }); segar(); segarTanda(); ke(0); } }
+      else if ('vUlang' in d) { if (confirm(T.yakin)) { st.naskah = st.pembuka = st.waktu = st.topik = st.penonton = ''; st.selesai = []; $$('[data-v-in]').forEach(function (x) { x.value = st[x.dataset.vIn]; }); segar(); segarTanda(); ke(0); } }
     });
 
     /* mesin adegan: satu adegan berjalan dalam satu waktu */
